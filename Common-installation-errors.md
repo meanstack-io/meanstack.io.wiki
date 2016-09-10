@@ -3,7 +3,7 @@
 ## Errors uncatalogued installation.
 Some errors are a bit as specific, most of them can be solved by running the command.
 ```
-$ npm rebuild
+$ npm cache clean && npm update -g npm && npm install && npm rebuild
 ```
 
 ## Module missing "node-gyp"
@@ -14,7 +14,6 @@ $ npm install -g node-gyp
 Documentation https://github.com/nodejs/node-gyp#installation
 
 ## Erro "node-gyp rebuild"
-
 ```
 node-gyp rebuild
 gyp info it worked if it ends with ok
@@ -91,8 +90,48 @@ This error is caused by forgetting to run "Gulp". The public directory is built 
 $ gulp
 ```
 
-## kerberos
+## Error install in file /home/ubuntu/.npm/preserve/0.2.0/package/package.json
 
+```
+ubuntu@ubuntu-xenial:~/dev/node$ meanstack new meanstack-0.3.6
+Crafting application...
+Cloning MEANStack.io git clone -b master https://github.com/meanstack-io/meanstack.io.git meanstack-0.3.6
+Cloning into 'meanstack-0.3.6'...
+Cloned MEANStack.io
+Preparing application...
+npm WARN optional Skipping failed optional dependency /chokidar/fsevents:
+npm WARN notsup Not compatible with your operating system or architecture: fsevents@1.0.14
+npm ERR! Linux 4.4.0-24-generic
+npm ERR! argv "/usr/bin/nodejs" "/usr/bin/npm" "install"
+npm ERR! node v6.4.0
+npm ERR! npm  v3.10.7
+npm ERR! file /home/ubuntu/.npm/preserve/0.2.0/package/package.json
+npm ERR! code EJSONPARSE
+
+npm ERR! Failed to parse json
+npm ERR! Unexpected end of input at 1:1452
+npm ERR! reveil@gmail.com"},{"name":"Leonardo","email":"leofiore@libero.it"},{
+npm ERR!                                                                      ^
+npm ERR! File: /home/ubuntu/.npm/preserve/0.2.0/package/package.json
+npm ERR! Failed to parse package.json data.
+npm ERR! package.json must be actual JSON, not just JavaScript.
+npm ERR! 
+npm ERR! This is not a bug in npm.
+npm ERR! Tell the package author to fix their package.json file. JSON.parse
+
+npm ERR! Please include the following file with any support request:
+npm ERR!     /home/ubuntu/dev/node/meanstack-0.3.6/npm-debug.log
+1
+```
+
+Soluction
+```
+ubuntu@ubuntu-xenial:~/dev/node/meanstack-0.3.6$ npm cache clean
+ubuntu@ubuntu-xenial:~/dev/node/meanstack-0.3.6$ npm update -g npm
+ubuntu@ubuntu-xenial:~/dev/node/meanstack-0.3.6$ npm install && npm rebuild
+```
+
+## kerberos
 ```sh
 > kerberos@0.0.18 install /home/ubuntu/dev/node/test/node_modules/kerberos
 > (node-gyp rebuild) || (exit 0)
